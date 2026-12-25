@@ -18,7 +18,11 @@ if [ -n "${NOTARY_PROFILE:-}" ]; then
 fi
 stage=$(mktemp -d "$PWD/build/stage.XXXXXX")
 ditto "$app" "$stage/RoastBridge.app"
-cp README.md "$stage/README.md"
+sed '/<!-- mac-downloads -->/,/<!-- \/mac-downloads -->/c\
+[Download the newest version](https://github.com/Vintage-Player/RoastBridge#roastbridge-for-mac)
+' README.md > "$stage/README.md"
+mkdir -p "$stage/docs"
+cp docs/development.md "$stage/docs/"
 ln -s /Applications "$stage/Applications"
 ditto -c -k --keepParent --norsrc "$app" "build/$name.zip"
 hdiutil create -quiet -ov -format UDZO -volname "RoastBridge $version Alpha" -srcfolder "$stage" "build/$name.dmg"

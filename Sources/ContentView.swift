@@ -8,7 +8,6 @@ struct ContentView: View {
     @ObservedObject var support: SupportReminders
     private static let visibleTraceRows = 30
     private static let copyFeedbackDuration: TimeInterval = 1.5
-    private static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev"
     @State private var confirm = false
     @State private var copied = false
 
@@ -24,7 +23,7 @@ struct ContentView: View {
                     .frame(width: 46, height: 46).background(copper, in: RoundedRectangle(cornerRadius: 13))
                 VStack(alignment: .leading, spacing: 3) {
                     Text("RoastBridge").font(.title2.bold())
-                    Text("Serial bridge for macOS  ·  \(Self.version) alpha").foregroundStyle(.secondary)
+                    Text("Serial bridge for macOS  ·  \(Project.version) alpha").foregroundStyle(.secondary)
                 }
                 Spacer()
                 Circle().fill(bridge.busy ? Color.green : Color.secondary).frame(width: 8, height: 8)

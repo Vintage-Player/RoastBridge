@@ -1,51 +1,69 @@
-# RoastBridge 0.1.7 alpha
+# RoastBridge for Mac
 
-An independent macOS serial bridge for testing TC4 clients. The application opens in Simulator mode. No Bluetooth access is needed for simulation. The Bluetooth transport is experimental, unverified with live control traffic, and unsuitable for production roasting.
+See your Skywalker Delta’s temperatures in Artisan and reconnect between batches without pairing your roaster again.
 
-## Download
+<!-- mac-downloads -->
+[![Download RoastBridge for Mac](docs/download-mac.svg)](https://github.com/Vintage-Player/RoastBridge/releases/download/v0.1.7-alpha/RoastBridge-0.1.7-alpha-universal.dmg)
 
-For macOS 14 or newer on Apple Silicon and Intel. Under GitHub Releases, choose the universal ZIP containing **RoastBridge.app** or the DMG. Move the app to Applications. Source archives do not contain the built app.
+[Download for Mac (.dmg)](https://github.com/Vintage-Player/RoastBridge/releases/download/v0.1.7-alpha/RoastBridge-0.1.7-alpha-universal.dmg) · [ZIP](https://github.com/Vintage-Player/RoastBridge/releases/download/v0.1.7-alpha/RoastBridge-0.1.7-alpha-universal.zip) · [What’s new in v0.1.7-alpha](https://github.com/Vintage-Player/RoastBridge/releases/tag/v0.1.7-alpha)
+<!-- /mac-downloads -->
 
-**Experimental alpha. On Skywalker Delta, Artisan ON can start preheating immediately.** Start in Simulator with the roaster powered off. The simulator and live bridge use separate port paths. Verify the selected path before pressing ON.
+**macOS 14 Sonoma or newer** · One download works on both Apple Silicon and Intel Macs.
 
-## Test without hardware
+**To install**, open the downloaded DMG and drag **RoastBridge** into **Applications**. Open it from there. This is a test version. Apple hasn’t notarized it, so your Mac may block it.
 
-1. Keep the physical roaster powered off. Back up your Artisan settings before changing ports.
-2. Open RoastBridge and click **Start simulator**, then **Copy path**.
-3. In Artisan select the Arduino TC4 device. Under **Config → Port → ET/BT**, paste the path into the editable **Comm Port** field and confirm. Use 115200 baud, 8N1. The path may not appear in the dropdown.
-4. Click **ON** in Artisan. Check for simulated ET and BT near 23 and 22 °C and increasing byte counts. These are synthetic data. The simulator emulates a subset of TC4 and ignores control commands.
-5. Click **OFF**. The simulator stays available on the same path. Click **ON** again to resume, or **Stop simulator** in RoastBridge to remove the port. Restore your original settings when finished.
+## User guide
 
-## Traffic log
+**New to RoastBridge?** Start with the short practice run below. If you already set it up, skip to [your next roast](#your-next-roast).
 
-Enable **Log serial data** before ON to inspect the last 500 chunks in memory. Start with Simulator. Copy log exports the trace to your clipboard. Clear removes the in-app trace. Each new bridge session clears it too. Arrows label the serial client side, not confirmed radio delivery. One chunk can contain partial or multiple commands. Control bytes are escaped.
+> [!WARNING]
+> **On a real Delta, pressing ON in Artisan can start the heater and drum immediately.** Stay with the roaster. Disconnecting the app does not switch off the heat. Follow the [Delta manual](https://www.topcoffee.net/media/coffee/datasheets/SKYWALKER-Delta-Coffee-Roaster_Manual_topcoffee.pdf#page=13) for preheating, shutdown and cooling.
 
-## Experimental Bluetooth transport
+### Practice with the roaster switched off
 
-Switching to Bluetooth lists paired devices with a unique cached Serial Port Profile channel. Pick a device explicitly. The bridge never automatically selects a device, pairs, sends a test command or retries. The live path differs from the simulator path. A live session waits up to 90 seconds for a client. Connect arms the port. The first client data opens Bluetooth. Closing the client releases Bluetooth and arms the same path again for 90 seconds. Wait for Waiting for Artisan before reopening. Each new client sending data can activate the machine. Disconnect disarms the port. A connection error or unexpected link loss ends the session without retry or replay.
+You’ll need two apps open on your Mac. **RoastBridge** supplies the readings. **Artisan** shows them on your roast chart. No beans or Bluetooth connection needed for this step.
 
-**A serial command, including a temperature request, may start heating or move the drum.** Never use this build unattended. The bridge forwards arbitrary client bytes. Any local process running as you could open the live port. Do not rely on the bridge to stop heat or control cooling. Disconnect closes communication only. Use the physical controls and follow the manufacturer's shutdown and cooling instructions. Do not operate two clients at once.
+1. In **RoastBridge**, choose **Simulator** and click **Start simulator**. When you see **Waiting for Artisan**, click **Copy path**.
+2. In **Artisan**, keep your usual Delta settings. If you’re starting from scratch, select **Arduino TC4** under **Config → Device** for this practice run.
+3. Go to **Config → Port → ET/BT**. Make a note of your old **Comm Port** setting. Click inside that box, press **⌘A** and then **⌘V**. Click **OK**. You can paste even if the name isn’t in the list.
+4. Click **ON** in Artisan. Look for two changing numbers near room temperature. **BT** means bean temperature and **ET** means air temperature. These readings come from the simulator.
+5. Click **OFF** in Artisan, then **Stop simulator** in RoastBridge.
 
-## Limitations
+### Connect your Delta for the first time
 
-- Two consecutive RFCOMM connections were observed on one Delta using 0.1.2. The operator reported automatic startup both times. Fault recovery and physical shutdown behavior remain unverified.
-- A successful Bluetooth connection does not validate the temperature data. The connection step can block the UI while macOS waits. Byte counts reflect local serial traffic, not confirmed remote execution.
-- A pseudoterminal is polled every 15 ms. Rapid close/reopen may be missed. After a crash do not use an old port link. Start a fresh session and confirm its mode and path first.
-- Local builds use an ad hoc signature by default. macOS may block downloads without Developer ID signing and notarization. No connection to a cloud service is required.
+Use your usual Delta settings in Artisan. If all you’ve done is the practice run, set up the manufacturer’s Artisan profile before using the real roaster.
 
-## Build and tests
+1. **Pair once.** Enable Bluetooth on the Delta. On your Mac, open **System Settings → Bluetooth** and pair **AKROASTER** if needed. Keep the Mac close to the roaster.
+2. **Choose the roaster.** In RoastBridge select **Bluetooth · Experimental**. Allow Bluetooth access if prompted. Click **Refresh** and select your Delta. Close any other app that connects to the roaster.
+3. **Prepare the connection.** When you’re ready to preheat, click **Connect… → Arm port**, then **Copy path**. You have 90 seconds to connect. If the time runs out, repeat this step.
+4. **Switch Artisan to real temperatures.** Go back to **Config → Port → ET/BT**. Paste into **Comm Port** with **⌘A**, **⌘V**. The name must end in **/Roaster**. If it says **/Simulator**, you’re still seeing practice data. Click **OK**.
+5. **Start only when ready to heat.** Stay at the controls and press **ON** in Artisan. Look for **Bluetooth connected** in RoastBridge. Compare BT and ET with the roaster’s display before relying on them.
 
-Use a Mac with Xcode and Swift. Run `./build.sh` to build for both architectures and macOS 14+. The app is in `build/RoastBridge.app`. Run `./package.sh` to produce a ZIP, a disk image and SHA-256 checksums. Set DEVELOPER_ID and NOTARY_PROFILE to use a Developer ID Application certificate and an existing Keychain notarytool profile. Keep credentials outside the repository.
+### Your next roast
 
-Run `PYTHON=/path/to/python ./test.sh` with pySerial installed. The tests use real pseudoterminals and synthetic readings. For an optional integration check after those tests, use the Python environment of a local Artisan checkout:
+If you haven’t changed the **Comm Port** setting, leave it as it is. Check that it ends in **/Roaster**.
 
-```sh
-/path/to/artisan/.venv/bin/python Tests/artisan_check.py /path/to/artisan
-```
+| What RoastBridge shows | What to do |
+| --- | --- |
+| **Waiting for Artisan** in Bluetooth mode | When you’re ready to preheat, press **ON** in Artisan. |
+| **Stopped** or **Ready** | Select your Delta and click **Connect… → Arm port** first. |
+| **Check connection** | Check the roaster at its panel. Read **Activity** before trying again. |
 
-Artisan is a separate project. This prototype is not an official Artisan product.
+After Artisan closes the connection, RoastBridge waits **90 seconds** for the next one. When you’re finished, follow the roaster’s cooling and shutdown procedure. Click **Disconnect** in RoastBridge to prevent another connection.
 
+### If something goes wrong
 
-## Support RoastBridge
+- **Can’t find AKROASTER?** Move your Mac closer, check pairing in System Settings and click **Refresh**.
+- **“Unable to open serial port”?** Check that RoastBridge is waiting. Click **Copy path** and paste again into **Comm Port**.
+- **Temperatures look wrong?** Check the roaster’s own display first. Verify that Artisan’s setting ends in **/Roaster**. If readings disagree, stop relying on the app.
+- **Still stuck?** [Ask for help](https://github.com/Vintage-Player/RoastBridge/issues). Include your Mac model, macOS version, Artisan version and what you saw in **Activity**. Hide personal details in screenshots.
 
-If RoastBridge makes your roasting routine easier, [buy me a coffee](https://buymeacoffee.com/lukis). Support is optional. The app opens the page in your browser. After contributing, choose **I donated** in the reminder to reduce its frequency. From the second reminder, **Don’t show again** permanently disables reminders on this Mac. The main coffee button stays available. The app stores this preference locally and does not verify payments.
+### Get updates
+
+From version 0.1.8, choose **RoastBridge → Check for Updates…** in the Mac menu bar. **About RoastBridge** also links to this guide. Earlier versions can use the [download button at the top](#roastbridge-for-mac). After shutdown and cooling, quit RoastBridge before replacing it in Applications.
+
+### Enjoying RoastBridge?
+
+[Buy me a coffee](https://buymeacoffee.com/lukis) ☕ If you’ve already contributed, choose **I donated** in the reminder. From the second reminder, **Don’t show again** turns reminders off on this Mac.
+
+RoastBridge is an independent experimental project. [Technical details and build instructions](docs/development.md)

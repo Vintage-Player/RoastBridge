@@ -4,6 +4,7 @@ import SwiftUI
 @main struct RoastBridgeApp: App {
     @StateObject private var bridge = Bridge()
     @StateObject private var support = SupportReminders()
+    @StateObject private var updates = UpdateCheck()
     var body: some Scene {
         Window("RoastBridge", id: "main") {
             ContentView(bridge: bridge, support: support)
@@ -11,6 +12,10 @@ import SwiftUI
                 .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in
                     if bridge.busy { bridge.stop("Application closed.") }
                 }
+        }.windowResizability(.contentSize)
+        .commands { ProjectCommands(updates: updates) }
+        Window("About RoastBridge", id: AboutView.windowID) {
+            AboutView(updates: updates)
         }.windowResizability(.contentSize)
     }
 }
