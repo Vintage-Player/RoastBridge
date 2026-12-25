@@ -3,9 +3,10 @@ set -eu
 cd "$(dirname "$0")"
 app=build/RoastBridge.app
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" build/RoastBridge.iconset
+minimum=$(plutil -extract LSMinimumSystemVersion raw Info.plist)
 export CLANG_MODULE_CACHE_PATH="$PWD/build/cache"
 for arch in arm64 x86_64; do
-    swiftc -target "$arch-apple-macosx14.0" -O Sources/*.swift -o "build/RoastBridge-$arch"
+    swiftc -target "$arch-apple-macosx${minimum}" -O Sources/*.swift -o "build/RoastBridge-$arch"
 done
 lipo -create build/RoastBridge-arm64 build/RoastBridge-x86_64 -output "$app/Contents/MacOS/RoastBridge"
 swift Icon.swift

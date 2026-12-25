@@ -29,7 +29,7 @@ import SwiftUI
 
 struct AboutView: View {
     @ObservedObject var updates: UpdateCheck
-    static let windowID = "about"
+
 
     var body: some View {
         VStack(spacing: 12) {
@@ -53,17 +53,18 @@ struct AboutView: View {
     }
 }
 
-struct ProjectCommands: Commands {
-    @Environment(\.openWindow) private var openWindow
-    @ObservedObject var updates: UpdateCheck
+@MainActor final class MontereyAbout: ObservableObject {
+    private var window: NSWindow?
 
-    var body: some Commands {
-        CommandGroup(replacing: .appInfo) {
-            Button("About RoastBridge") { openWindow(id: AboutView.windowID) }
-            Button("Check for Updates…") {
-                openWindow(id: AboutView.windowID)
-                updates.check()
-            }.disabled(updates.checking)
+    func show(_ updates: UpdateCheck) {
+        if window == nil {
+            let view = NSHostingController(rootView: AboutView(updates: updates))
+            let panel = NSWindow(contentViewController: view)
+            panel.title = "About RoastBridge"
+            panel.isReleasedWhenClosed = false
+            panel.center()
+            window = panel
         }
+        window?.makeKeyAndOrderFront(nil)
     }
 }

@@ -113,7 +113,7 @@ struct ContentView: View {
         .sheet(isPresented: $support.isPresented) {
             SupportPopup(support: support)
         }
-        .onChange(of: bridge.live) { _, live in
+        .onChange(of: bridge.live) { live in
             bridge.status = "Ready"
             bridge.tx = 0; bridge.rx = 0
             if live { bridge.refresh() } else { bridge.log("Simulator selected.") }

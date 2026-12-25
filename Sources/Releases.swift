@@ -15,9 +15,12 @@ struct ReleaseVersion: Comparable {
     // Accept the project's vX.Y.Z[-alpha|-beta|-rc][.N] tags and stable releases.
     init?(_ tag: String) {
         let pattern = #"^v?([0-9]+)\.([0-9]+)\.([0-9]+)(?:-(alpha|beta|rc)(?:\.([0-9]+))?)?$"#
-        guard let match = tag.wholeMatch(of: try! Regex(pattern)) else { return nil }
+        let expression = try! NSRegularExpression(pattern: pattern)
+        let range = NSRange(tag.startIndex..., in: tag)
+        guard let match = expression.firstMatch(in: tag, range: range), match.range == range else { return nil }
         func field(_ index: Int) -> String {
-            match.output[index].substring.map(String.init) ?? ""
+            guard let range = Range(match.range(at: index), in: tag) else { return "" }
+            return String(tag[range])
         }
         let stages = ["alpha", "beta", "rc", ""]
         guard let major = Int(field(1)), let minor = Int(field(2)), let patch = Int(field(3)),

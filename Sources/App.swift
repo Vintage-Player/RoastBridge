@@ -5,18 +5,28 @@ import SwiftUI
     @StateObject private var bridge = Bridge()
     @StateObject private var support = SupportReminders()
     @StateObject private var updates = UpdateCheck()
+    @StateObject private var about = MontereyAbout()
+
+    private var mainContent: some View {
+        ContentView(bridge: bridge, support: support)
+            .onDisappear { if bridge.busy { bridge.stop("Window closed.") } }
+            .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in
+                if bridge.busy { bridge.stop("Application closed.") }
+            }
+    }
+
     var body: some Scene {
-        Window("RoastBridge", id: "main") {
-            ContentView(bridge: bridge, support: support)
-                .onDisappear { if bridge.busy { bridge.stop("Window closed.") } }
-                .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in
-                    if bridge.busy { bridge.stop("Application closed.") }
+        WindowGroup("RoastBridge") { mainContent.fixedSize() }
+            .commands {
+                CommandGroup(replacing: .newItem) {}
+                CommandGroup(replacing: .appInfo) {
+                    Button("About RoastBridge") { about.show(updates) }
+                    Button("Check for Updates…") {
+                        about.show(updates)
+                        updates.check()
+                    }.disabled(updates.checking)
                 }
-        }.windowResizability(.contentSize)
-        .commands { ProjectCommands(updates: updates) }
-        Window("About RoastBridge", id: AboutView.windowID) {
-            AboutView(updates: updates)
-        }.windowResizability(.contentSize)
+            }
     }
 }
 #endif
