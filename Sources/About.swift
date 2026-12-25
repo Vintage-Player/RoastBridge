@@ -58,7 +58,7 @@ struct AboutView: View {
 
     func show(_ updates: UpdateCheck) {
         if window == nil {
-            let view = NSHostingController(rootView: AboutView(updates: updates))
+            let view = NSHostingController(rootView: AboutView(updates: updates).fittingWindow())
             let panel = NSWindow(contentViewController: view)
             panel.title = "About RoastBridge"
             panel.isReleasedWhenClosed = false

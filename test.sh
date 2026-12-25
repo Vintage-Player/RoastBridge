@@ -15,3 +15,5 @@ swiftc -target "$(uname -m)-apple-macosx${minimum}" -D TESTING Sources/*.swift T
 "${PYTHON:-python3}" Tests/test.py build/app-tests
 swiftc -target "$(uname -m)-apple-macosx${minimum}" -D TESTING -D MOCK_RADIO Sources/Bridge.swift Sources/Port.swift Tests/FakeRadio.swift Tests/AppTests.swift -o build/mock-app-tests
 "${PYTHON:-python3}" Tests/test.py build/mock-app-tests
+swiftc -target "$(uname -m)-apple-macosx${minimum}" -D TESTING Sources/Bridge.swift Sources/ContentView.swift Sources/Port.swift Sources/Support.swift Sources/SupportPopup.swift Sources/WindowSizing.swift Sources/Releases.swift Tests/FakeRadio.swift Tests/WindowTests.swift -o build/window-tests
+build/window-tests

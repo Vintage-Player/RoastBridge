@@ -16,7 +16,7 @@ import SwiftUI
     }
 
     var body: some Scene {
-        WindowGroup("RoastBridge") { mainContent.fixedSize() }
+        WindowGroup("RoastBridge") { mainContent.fittingWindow() }
             .commands {
                 CommandGroup(replacing: .newItem) {}
                 CommandGroup(replacing: .appInfo) {
