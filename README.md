@@ -3,9 +3,9 @@
 See your Skywalker Delta’s temperatures in Artisan and reconnect between batches without pairing your roaster again.
 
 <!-- mac-downloads -->
-[![Download RoastBridge for Mac](docs/download-mac.svg)](https://github.com/Vintage-Player/RoastBridge/releases/download/v0.1.7-alpha/RoastBridge-0.1.7-alpha-universal.dmg)
+[![Download RoastBridge for Mac](docs/download-mac.svg)](https://github.com/Vintage-Player/RoastBridge/releases/download/v0.1.8-alpha/RoastBridge-0.1.8-alpha-universal.dmg)
 
-[Download for Mac (.dmg)](https://github.com/Vintage-Player/RoastBridge/releases/download/v0.1.7-alpha/RoastBridge-0.1.7-alpha-universal.dmg) · [ZIP](https://github.com/Vintage-Player/RoastBridge/releases/download/v0.1.7-alpha/RoastBridge-0.1.7-alpha-universal.zip) · [What’s new in v0.1.7-alpha](https://github.com/Vintage-Player/RoastBridge/releases/tag/v0.1.7-alpha)
+[Download for Mac (.dmg)](https://github.com/Vintage-Player/RoastBridge/releases/download/v0.1.8-alpha/RoastBridge-0.1.8-alpha-universal.dmg) · [ZIP](https://github.com/Vintage-Player/RoastBridge/releases/download/v0.1.8-alpha/RoastBridge-0.1.8-alpha-universal.zip) · [What’s new in v0.1.8-alpha](https://github.com/Vintage-Player/RoastBridge/releases/tag/v0.1.8-alpha)
 <!-- /mac-downloads -->
 
 **macOS 14 Sonoma or newer** · One download works on both Apple Silicon and Intel Macs.
